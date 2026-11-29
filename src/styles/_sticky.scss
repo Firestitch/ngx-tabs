@@ -4,7 +4,8 @@
   position: sticky !important;
   top: 0;
   z-index: 2;
-  background-color: #fff;
+  // The surface it sticks over, white on a light page and dark on a dark one
+  background-color: var(--fs-surface-background, #fff);
 
   .mat-tab-label-container {
     overflow: hidden;

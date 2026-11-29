@@ -48,8 +48,10 @@
         background-color: var(--mat-tab-active-indicator-color, var(--mdc-tab-indicator-active-indicator-color));
         border-radius: 12px;
 
+        // The brand's own ink on the brand's fill (@firestitch/style), white on a
+        // dark brand and near-black on the lifted one a dark page draws
         .mdc-tab__text-label {
-          color: #fff;
+          color: var(--fs-color-on-primary, #fff);
           transition: none;
         }
 
