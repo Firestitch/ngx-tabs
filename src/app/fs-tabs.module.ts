@@ -30,6 +30,7 @@ export class FsTabsModule {
       ...{ 
         mobileBreakpoint: 600,
         mobileSticky: true,
+        appearance: 'underline',
       },
       ...config,
     };

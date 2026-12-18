@@ -1,0 +1,47 @@
+// A bar whose tabs run past it scrolls under a drag and the wheel as well as the
+// arrows (FsTabsHeaderBaseDirective). Material moves the tabs with a transform,
+// so there is never a scroll bar to hide.
+
+// The container of a bar's tabs, whether the bar is the header (mat-tab-nav-bar)
+// or holds it (mat-tab-group)
+@mixin -container {
+  .mat-mdc-tab-link-container,
+  .mat-mdc-tab-label-container {
+    @content;
+  }
+}
+
+.fs-tabs-scrollable {
+  @include -container {
+    // A sideways swipe drags the bar; an up or down one still scrolls the page
+    touch-action: pan-y;
+  }
+
+  .mat-mdc-tab-link {
+    -webkit-user-drag: none;
+  }
+}
+
+// The bar follows the pointer, and its glide, frame by frame instead of easing
+// after it as it does after an arrow
+.fs-tabs-dragging {
+  @include -container {
+    cursor: grabbing;
+    user-select: none;
+
+    .mat-mdc-tab-link,
+    .mat-mdc-tab {
+      cursor: grabbing;
+    }
+  }
+
+  .mat-mdc-tab-list {
+    transition: none;
+  }
+}
+
+// A wheel turn eases only briefly, so a run of turns (a trackpad's swipe) keeps up
+.fs-tabs-wheeling .mat-mdc-tab-list {
+  transition-duration: 120ms;
+  transition-timing-function: ease-out;
+}

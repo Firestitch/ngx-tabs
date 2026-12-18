@@ -5,6 +5,8 @@
 @forward './styles/variables' as fs-tabs-*;
 @forward './styles/vertical';
 @forward './styles/sticky';
+@forward './styles/pill';
+@forward './styles/scroll';
 
 $primary-color: mat.m2-get-color-from-palette(fs-style-variables.$palette, primary-rgb) !default;
 

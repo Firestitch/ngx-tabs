@@ -1,0 +1,43 @@
+<mat-button-toggle-group
+    [value]="appearance()"
+    (change)="appearance.set($event.value)">
+  <mat-button-toggle value="pill">Pill</mat-button-toggle>
+  <mat-button-toggle value="underline">Underline</mat-button-toggle>
+</mat-button-toggle-group>
+
+<h3>Tab Nav Bar</h3>
+<nav
+    mat-tab-nav-bar
+    [appearance]="appearance()"
+    [tabPanel]="navPanel">
+  @for (tab of tabs; track tab.name) {
+    <a
+        mat-tab-link
+        [active]="selectedLink() === tab.name"
+        (click)="selectedLink.set(tab.name)">
+      <mat-icon>{{ tab.icon }}</mat-icon>
+      {{ tab.label }}
+    </a>
+  }
+</nav>
+<mat-tab-nav-panel #navPanel>
+  {{ selectedLink() }} content
+</mat-tab-nav-panel>
+
+<h3>Tab Group</h3>
+<mat-tab-group
+    [appearance]="appearance()"
+    [selected]="selectedTab()"
+    (selectedChange)="selectedTab.set($event)">
+  @for (tab of shortTabs; track tab.name) {
+    <mat-tab [name]="tab.name">
+      <ng-template mat-tab-label>
+        <mat-icon>{{ tab.icon }}</mat-icon>
+        {{ tab.label }}
+      </ng-template>
+      <ng-template matTabContent>
+        {{ tab.label }} content
+      </ng-template>
+    </mat-tab>
+  }
+</mat-tab-group>

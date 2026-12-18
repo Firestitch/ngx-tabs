@@ -8,4 +8,4 @@ export {
   FsTabsHeaderTabGroupDirective, FsTabsTabDirective,
 } from './app/directives';
 
-export { IFsTabsConfig } from './app/interfaces';
+export { FsTabsAppearance, IFsTabsConfig } from './app/interfaces';

@@ -1,0 +1,141 @@
+// The pill appearance (appearance="pill", or FsTabsModule.forRoot({ appearance:
+// 'pill' }) for every bar): the tabs sit in one soft rounded track and the open
+// one is a raised white pill, with no underline and no rule under the bar.
+// A vertical bar never takes it; the directives leave .fs-tabs-pill off one.
+//
+// Its colours read --fs-tabs-pill-* first, so an app can re-skin the track (a dark
+// page, its own neutrals) without restating these rules.
+
+// Material renamed its tab tokens in 19, so each is set under both names
+@mixin -token($v18, $v19, $value) {
+  --#{$v18}: #{$value};
+  --#{$v19}: #{$value};
+}
+
+// A routed bar (mat-tab-nav-bar) is the header itself; a tab group's header is
+// its own child, so a tab group inside a pill group's tab keeps its own look
+@mixin -header {
+  $ink: var(--fs-color-text, rgba(0, 0, 0, 0.87));
+  $muted: var(--fs-color-text-muted, rgba(0, 0, 0, 0.54));
+
+  @include -token(mat-tab-header-divider-height, mat-tab-divider-height, 0);
+  @include -token(mdc-tab-indicator-active-indicator-height, mat-tab-active-indicator-height, 0);
+  @include -token(mdc-secondary-navigation-tab-container-height, mat-tab-container-height, 36px);
+  @include -token(mat-tab-header-active-label-text-color, mat-tab-active-label-text-color, $ink);
+  @include -token(mat-tab-header-active-hover-label-text-color, mat-tab-active-hover-label-text-color, $ink);
+  @include -token(mat-tab-header-active-focus-label-text-color, mat-tab-active-focus-label-text-color, $ink);
+  @include -token(mat-tab-header-inactive-label-text-color, mat-tab-inactive-label-text-color, $muted);
+  @include -token(mat-tab-header-inactive-hover-label-text-color, mat-tab-inactive-hover-label-text-color, $ink);
+  @include -token(mat-tab-header-inactive-focus-label-text-color, mat-tab-inactive-focus-label-text-color, $ink);
+
+  // The space under the bar sits under the bar rather than inside it, so the
+  // scroll arrows, centred on the bar's height, sit level with the track
+  margin-bottom: 15px;
+
+  .mat-mdc-tab-list {
+    margin-bottom: 0;
+  }
+
+  // Tabs that run past the bar fade out at the edge they scroll on, rather than
+  // being cut off mid-word; no fade at an end they have reached
+  .mat-mdc-tab-link-container,
+  .mat-mdc-tab-label-container {
+    --fs-tabs-fade-start: 0px;
+    --fs-tabs-fade-end: 0px;
+
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 var(--fs-tabs-fade-start),
+      #000 calc(100% - var(--fs-tabs-fade-end)),
+      transparent
+    );
+  }
+
+  &.mat-mdc-tab-header-pagination-controls-enabled {
+    > .mat-mdc-tab-header-pagination-before:not(.mat-mdc-tab-header-pagination-disabled) + * {
+      --fs-tabs-fade-start: 40px;
+    }
+
+    > :has(+ .mat-mdc-tab-header-pagination-after:not(.mat-mdc-tab-header-pagination-disabled)) {
+      --fs-tabs-fade-end: 40px;
+    }
+  }
+
+  // The track, as wide as its tabs rather than the bar
+  .mat-mdc-tab-links,
+  .mat-mdc-tab-labels {
+    display: inline-flex;
+    flex: none;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--fs-tabs-pill-track-line, #dfe3ea);
+    border-radius: var(--fs-tabs-pill-radius, 12px);
+    background: var(--fs-tabs-pill-track, #e9ecf1);
+  }
+
+  // Each tab at least a set width, so a short label ("All") is not a narrower
+  // target than its neighbour
+  .mat-mdc-tab-link,
+  .mat-mdc-tab {
+    flex-grow: 0;
+    min-width: 96px;
+    padding: 0 20px;
+    border-radius: 9px;
+    // The hover and press wash stays inside the pill
+    overflow: hidden;
+
+    &.mdc-tab--active {
+      background: var(--fs-tabs-pill-thumb, var(--fs-surface-background, #fff));
+      box-shadow: 0 1px 2px rgb(15 23 42 / 10%), 0 0 0 1px rgb(15 23 42 / 5%);
+    }
+
+    // The icon before a tab's label, at the label's size
+    .mat-icon {
+      flex: none;
+      width: 18px;
+      height: 18px;
+      margin-right: 8px;
+      font-size: 18px;
+    }
+  }
+}
+
+// A bar that asks to stretch fills its width instead, its tabs sharing the
+// track evenly
+@mixin -stretched {
+  .mat-mdc-tab-links,
+  .mat-mdc-tab-labels {
+    display: flex;
+  }
+
+  .mat-mdc-tab-link,
+  .mat-mdc-tab {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+.mat-mdc-tab-nav-bar.fs-tabs-pill,
+.mat-mdc-tab-group.fs-tabs-pill > .mat-mdc-tab-header {
+  @include -header;
+}
+
+.mat-mdc-tab-nav-bar.fs-tabs-pill.mat-mdc-tab-nav-bar-stretch-tabs,
+.mat-mdc-tab-group.fs-tabs-pill.mat-mdc-tab-group-stretch-tabs > .mat-mdc-tab-header {
+  @include -stretched;
+}
+
+// A dialog or a drawer carries as many tabs in less width, so there they sit
+// closer and take only their label's width
+.mat-mdc-dialog-container,
+fs-drawer {
+  .mat-mdc-tab-nav-bar.fs-tabs-pill,
+  .mat-mdc-tab-group.fs-tabs-pill > .mat-mdc-tab-header {
+    .mat-mdc-tab-link,
+    .mat-mdc-tab {
+      min-width: 0;
+      padding: 0 14px;
+    }
+  }
+}

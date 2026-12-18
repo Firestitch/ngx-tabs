@@ -1,6 +1,6 @@
 import { AfterViewInit, ChangeDetectorRef, ContentChildren, Directive, EventEmitter, Input, OnChanges, Output, QueryList, SimpleChanges, inject } from '@angular/core';
 
-import { MAT_TABS_CONFIG, MatTabGroup, MatTabsConfig } from '@angular/material/tabs';
+import { MAT_TABS_CONFIG, MatPaginatedTabHeader, MatTabGroup, MatTabsConfig } from '@angular/material/tabs';
 
 import { filter, map, takeUntil } from 'rxjs/operators';
 
@@ -13,6 +13,8 @@ import { FsTabsTabDirective } from '../tabs-tab/tabs-tab.directive';
   exportAs: 'fsTabsHeaderTabGroup',
   host: {
     '[class.fs-tabs-vertical]': 'orientation === "vertical"',
+    // A vertical bar keeps its own look whatever the appearance
+    '[class.fs-tabs-pill]': 'pill() && orientation !== "vertical"',
     '[class.fs-tabs-horizontal]': 'orientation === "horizontal"',
   },
   providers: [
@@ -53,6 +55,10 @@ export class FsTabsHeaderTabGroupDirective
 
   public getMatTabHeaderEl() {
     return (this._tabGroup?._tabHeader as any)._elementRef?.nativeElement;
+  }
+
+  public getMatTabHeader(): MatPaginatedTabHeader {
+    return this._tabGroup?._tabHeader;
   }
 
   public ngAfterViewInit(): void {

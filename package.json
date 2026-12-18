@@ -2,7 +2,7 @@
   "name": "@firestitch/tabs",
   "title": "Tabs",
   "description": "@firestitch/tabs",
-  "version": "18.0.20",
+  "version": "18.1.0",
   "repository": {
     "type": "git",
     "url": "https://github.com/Firestitch/ngx-tabs"
