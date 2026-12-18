@@ -4,6 +4,7 @@ import { VerticalTabsComponent } from './components/vertical-tabs/vertical-tabs.
 import { VerticalNavTabsComponent } from './components/vertical-nav-tabs/vertical-nav-tabs.component';
 import { DialogVerticalTabsComponent } from './components/dialog-vertical-tabs/dialog-vertical-tabs.component';
 import { HorizontalLinkTabsComponent } from './components/horizontal-link-tabs/horizontal-link-tabs.component';
+import { environment } from '../environments/environment';
 
 
 @Component({
@@ -20,4 +21,7 @@ import { HorizontalLinkTabsComponent } from './components/horizontal-link-tabs/h
     ],
 })
 export class AppComponent {
+
+  public config = environment;
+
 }

@@ -5,7 +5,7 @@
   "version": "18.0.20",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Firestitch/ngx-package"
+    "url": "https://github.com/Firestitch/ngx-tabs"
   },
   "author": {
     "name": "Firestitch",
